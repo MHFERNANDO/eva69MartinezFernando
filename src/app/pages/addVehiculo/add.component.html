@@ -1,55 +1,127 @@
 <h1>Agregar Vehiculos</h1>
+
 <section class="row">
   <div class="col-12 col-sm-6">
-
-    <h3>Placa: </h3>
+    <h3>Placa:</h3>
     <input
-    type="text"
-    class="form-control"
-    placeholder="Placa"
-    >
+      type="text"
+      class="form-control"
+      placeholder="Placa"
+      [value]="placa()"
+      (input)="placa.set($any($event.target).value)"
+    />
+
     <h3>Propietario:</h3>
     <input
-    type="text"
-    class="form-control mt-2"
-    placeholder="Nombre y Apellido"
-    >
+      type="text"
+      class="form-control mt-2"
+      placeholder="Nombre y Apellido"
+      [value]="propietario()"
+      (input)="propietario.set($any($event.target).value)"
+    />
+
     <h3>Marca:</h3>
     <input
-    type="text"
-    class="form-control mt-2"
-    placeholder="Marca"
-    >
+      type="text"
+      class="form-control mt-2"
+      placeholder="Marca"
+      [value]="marca()"
+      (input)="marca.set($any($event.target).value)"
+    />
+
     <h3>Fabricacion:</h3>
     <input
-    type="number"
-    class="form-control mt-2"
-    placeholder="Año de Fabricacion"
-    >
+      type="number"
+      class="form-control mt-2"
+      placeholder="Año de Fabricacion"
+      [value]="fabricacion()"
+      (input)="fabricacion.set($any($event.target).valueAsNumber || 0)"
+    />
+
     <h3>Valor Comercial:</h3>
     <input
-    type="number"
-    class="form-control mt-2"
-    placeholder="Valor Comercial"
-    >
+      type="number"
+      class="form-control mt-2"
+      placeholder="Valor Comercial"
+      [value]="valor_comercial()"
+      (input)="valor_comercial.set($any($event.target).valueAsNumber || 0)"
+    />
+
     <h3>Impuesto:</h3>
     <input
-    type="number"
-    class="form-control mt-2"
-    placeholder="Impuesto (Se calcula)"
-    >
+      type="number"
+      class="form-control mt-2"
+      placeholder="Impuesto (Se calcula)"
+      [value]="impuesto()"
+      readonly
+    />
+
     <h3>Codigo de revision:</h3>
     <input
-    type="text"
-    class="form-control mt-2"
-    placeholder="Codigo"
-    >
-    <br>
+      type="text"
+      class="form-control mt-2"
+      placeholder="Codigo"
+      [value]="codigo_revision()"
+      readonly
+    />
 
-    <button class="mt-2 btn btn-primary" >
+    <br />
+
+    <button
+      type="button"
+      class="mt-2 btn btn-primary"
+      (click)="addVehiculo()"
+    >
       Agregar
     </button>
-
   </div>
 </section>
+
+<hr class="my-4" />
+
+<section class="row">
+  <div class="col-12">
+    <h2>Vehiculos Registrados</h2>
+
+    <table class="table table-bordered mt-2">
+      <thead>
+        <tr>
+          <th>Placa</th>
+          <th>Propietario</th>
+          <th>Marca</th>
+          <th>Fabricacion</th>
+          <th>Valor Comercial</th>
+          <th>Impuesto</th>
+          <th>Codigo Revision</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (car of cars(); track car.placa) {
+          <tr [class.text-danger]="car.impuesto>500" >
+            <td>{{ car.placa }}</td>
+            <td>{{ car.propietario }}</td>
+            <td>{{ car.marca }}</td>
+            <td>{{ car.fabricacion }}</td>
+            <td>{{ car.valor_comercial }}</td>
+            <td>{{ car.impuesto | number:'1.2-2' }}</td>
+            <td>{{ car.codigo_revision }}</td>
+            <td>
+              @if (car.impuesto > 500) {
+                <span class="texto-alerta">
+                  Impuesto mayor a USD 500
+                </span>
+              } @else {
+                <span>Normal</span>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+
 
