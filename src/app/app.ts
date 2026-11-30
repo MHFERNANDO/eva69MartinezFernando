@@ -1,8 +1,10 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import {NavBar} from './components/shared/nav/navbar';
+
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, NavBar],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
